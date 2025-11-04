@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results for {{ product_name }}</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100vh;
+            padding-top: 80px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            width: 90%;
+            max-width: 600px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            margin: 0;
+        }
+
+        li {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #0056b3;
+        }
+
+        .product-price {
+            color: #28a745;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .product-source {
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Specific colors for the sources */
+        .amazon {
+            background-color: #ff9900;  /* Amazon orange */
+        }
+
+        .snapdeal {
+            background-color: #e40046;  /* Snapdeal red */
+        }
+
+        p {
+            color: #666;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Results for "{{ product_name }}"</h1>
+    
+    {% if products %}
+        <ul>
+        {% for product in products %}
+            <li>
+                <div>
+                    <a href="{{ product['link'] }}">{{ product['title'] }}</a> 
+                    <span class="product-price">₹{{ product['price'] }}</span>
+                </div>
+                <!-- Adding the source badge dynamically based on the product source -->
+                <span class="product-source {{ product['source'] | lower }}">
+                    {{ product['source'] }}
+                </span>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No products found for "{{ product_name }}".</p>
+    {% endif %}
+</body>
+</html>
